@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Reformas e Design | Transformando Sonhos em Realidade</title>
+    <meta name="description" content="Há mais de 15 anos transformando imóveis em ambientes sofisticados e aconchegantes. Reformas em geral, pintura, gesso, elétrica e mais.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Slate 900
+                            primary: '#1e293b', // Slate 800
+                            accent: '#d97706', // Amber 600 (Gold/Premium feel)
+                            light: '#f8fafc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for things Tailwind doesn't cover easily or for cleaner HTML */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+        }
+        .img-hover-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-container:hover .img-hover-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-brand-light antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3">
+                        <img class="h-12 w-auto object-contain" src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2FLOGO%20OFICIAL.png?alt=media&token=4f8da0c6-6ee9-4b23-a19e-a24204d3b765" alt="JS Reformas e Design Logo">
+                        <span class="font-serif font-semibold text-xl text-brand-dark hidden sm:block">JS Reformas & Design</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#sobre" class="text-gray-600 hover:text-brand-accent transition-colors font-medium text-sm uppercase tracking-wider">Sobre Nós</a>
+                    <a href="#institucional" class="text-gray-600 hover:text-brand-accent transition-colors font-medium text-sm uppercase tracking-wider">Essência</a>
+                    <a href="#servicos" class="text-gray-600 hover:text-brand-accent transition-colors font-medium text-sm uppercase tracking-wider">Serviços</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-brand-accent transition-colors font-medium text-sm uppercase tracking-wider">Portfólio</a>
+                    <a href="#contato" class="bg-brand-accent text-white px-6 py-2.5 rounded-full font-medium hover:bg-yellow-600 transition-colors shadow-lg shadow-brand-accent/30">Fale Conosco</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-accent focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#sobre" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md mobile-link">Sobre Nós</a>
+                <a href="#institucional" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md mobile-link">Nossa Essência</a>
+                <a href="#servicos" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md mobile-link">Serviços</a>
+                <a href="#portfolio" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md mobile-link">Portfólio</a>
+                <a href="#contato" class="block px-3 py-3 text-base font-medium text-brand-accent font-bold hover:bg-gray-50 rounded-md mobile-link">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen min-h-[600px] flex items-center justify-center">
+        <!-- Background Image (Interior Muito Bonito) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F36.jpeg?alt=media&token=dd52e849-c5d6-493a-b3e1-739d008cb8b0" alt="Interior Sofisticado" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto mt-16">
+            <span class="block text-brand-accent font-semibold tracking-widest uppercase mb-4 animate-fade-in-up">Excelência em cada detalhe</span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6 drop-shadow-lg">
+                Transformando imóveis em ambientes <span class="italic text-brand-accent">sofisticados</span> e aconchegantes.
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto mb-10 font-light">
+                Há mais de 15 anos transformando os sonhos dos nossos clientes em realidade com eficácia, competência e preço justo.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contato" class="bg-brand-accent text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-600 transition-all transform hover:-translate-y-1 shadow-xl shadow-brand-accent/40 flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> Orçamento via WhatsApp
+                </a>
+                <a href="#portfolio" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all flex items-center justify-center">
+                    Ver Portfólio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-16 md:py-24 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Background elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.025]" style="background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-flex items-center gap-2 bg-brand-accent/15 border border-brand-accent/40 text-brand-accent font-bold uppercase tracking-widest text-xs px-5 py-2.5 rounded-full mb-6">
+                    <i class="fas fa-star text-[10px]"></i> O que fazemos <i class="fas fa-star text-[10px]"></i>
+                </span>
+                <h3 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold mb-5 leading-tight">Soluções <span class="italic text-brand-accent">Completas</span></h3>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Do alicerce ao acabamento fino. Entregamos excelência, segurança e design em cada etapa da sua obra.</p>
+            </div>
+
+            <!-- Cards: Mobile = horizontal scroll snap | Desktop = grid -->
+            <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto pb-6 md:pb-0 snap-x snap-mandatory md:overflow-x-visible" style="scrollbar-width: none; -ms-overflow-style: none;">
+
+                <!-- Card 1 — Reforma em Geral -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">01</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-tools text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Reforma em Geral</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Gerenciamento completo da sua obra, unindo todas as etapas com equipe altamente especializada.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 — Pinturas -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">02</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-paint-roller text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Pinturas</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Acabamentos perfeitos, texturas modernas e proteção duradoura para ambientes internos e externos.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 — Gesso & Drywall -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">03</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-layer-group text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Gesso & Drywall</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Sancas decorativas, rebaixamentos, paredes e forro de drywall e nichos com alinhamento a laser.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 — Elétrica -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">04</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-bolt text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Elétrica</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Projetos luminotécnicos, quadros de força, fiação estruturada e instalações totalmente seguras.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 — Revestimentos -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">05</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-border-all text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Revestimentos</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Aplicação de pedras naturais, pastilhas, azulejos e materiais nobres com junta perfeita.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 — Porcelanato -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">06</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-th-large text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Porcelanato</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Assentamento de grandes formatos com niveladores, garantindo piso plano e acabamento impecável.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 — Serviços de Pedreiro -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">07</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-hammer text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Serviços de Pedreiro</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Alvenaria estrutural, contrapisos, demolições seguras e bases firmes para qualquer construção.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 — Reparos Hidráulicos -->
+                <div class="svc-card snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] md:w-auto relative rounded-2xl overflow-hidden group flex flex-col transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_24px_60px_rgba(217,119,6,0.22)] shadow-xl cursor-default" style="background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(255,255,255,0.07);">
+                    <div class="h-[3px] w-full bg-gradient-to-r from-brand-accent via-yellow-300 to-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="p-7 flex flex-col flex-1 relative">
+                        <span class="absolute top-3 right-5 font-black text-white/[0.05] select-none leading-none" style="font-size:5rem;">08</span>
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-400 group-hover:scale-110 group-hover:rotate-3" style="background:linear-gradient(135deg,rgba(217,119,6,0.18),rgba(217,119,6,0.04));border:1px solid rgba(217,119,6,0.35);">
+                            <i class="fas fa-faucet text-3xl text-brand-accent transition-all duration-300 group-hover:text-yellow-300"></i>
+                        </div>
+                        <h4 class="font-bold font-serif text-xl mb-2 text-white">Reparos Hidráulicos</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed flex-1">Instalações de água quente/fria, esgoto, louças sanitárias e caça-vazamentos preciso.</p>
+                        <div class="mt-5 flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-widest opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                            Saiba mais <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swipe hint for mobile -->
+            <div class="flex items-center justify-center gap-3 mt-5 md:hidden">
+                <div class="flex gap-1.5">
+                    <span class="w-6 h-1.5 rounded-full bg-brand-accent"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                </div>
+                <p class="text-gray-600 text-xs">Deslize para ver todos os serviços</p>
+            </div>
+
+            <!-- Botão Chamada para Ação -->
+            <div class="mt-10 md:mt-12 text-center">
+                <a href="#contato" class="inline-flex items-center gap-2 bg-white text-brand-dark px-8 py-3 rounded-full font-bold hover:bg-brand-accent hover:text-white transition-all shadow-lg">
+                    Precisa de outro serviço? Fale conosco <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós Section -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 relative img-container rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                    <!-- FOTO ATUALIZADA (15 anos de experiencia) -->
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F24.jpeg?alt=media&token=ff426d53-b0e7-4e5d-a7fe-3cc073bfd2bf" alt="Experiência em Fachadas" class="w-full h-[500px] object-cover img-hover-zoom">
+                    <div class="absolute bottom-0 left-0 bg-brand-primary p-6 lg:p-8 rounded-tr-3xl shadow-[5px_-5px_20px_rgba(0,0,0,0.3)]">
+                        <p class="text-brand-accent font-bold text-4xl lg:text-5xl">15+</p>
+                        <p class="text-white text-sm uppercase tracking-wider font-medium mt-1">Anos de Experiência</p>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-12 bg-brand-accent"></div>
+                        <h2 class="text-brand-accent font-semibold uppercase tracking-widest text-sm">Um pouco sobre nós</h2>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-6 leading-tight">
+                        Trabalhando profissionalmente para realizar seu sonho.
+                    </h3>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        A <strong class="text-brand-primary">JS Reformas e Design</strong> nasceu da paixão por transformar espaços. Estamos há mais de 15 anos no mercado, trabalhando com dedicação exclusiva para transformar os imóveis de nossos clientes em ambientes não apenas mais bonitos, mas verdadeiramente sofisticados e aconchegantes.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        Acreditamos que cada projeto é único e merece atenção aos mínimos detalhes. Nossa equipe qualificada garante que do primeiro traço ao último acabamento, sua expectativa seja superada.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i class="fas fa-check-circle text-brand-accent"></i> Equipe altamente qualificada
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i class="fas fa-check-circle text-brand-accent"></i> Respeito aos prazos
+                        </li>
+                        <li class="flex items-center gap-3 text-brand-primary font-medium">
+                            <i class="fas fa-check-circle text-brand-accent"></i> Acabamento impecável
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DNA Institucional Section -->
+    <section id="institucional" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Nossa Essência</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Os pilares que sustentam a qualidade e a confiança que entregamos em cada obra.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Visão -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-2xl text-blue-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3 font-serif">Visão</h4>
+                    <p class="text-gray-600">Ser uma empresa referência no segmento de reformas, trabalhando sempre com eficácia e competência em cada projeto executado.</p>
+                </div>
+
+                <!-- Missão -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-accent/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-2xl text-brand-accent"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3 font-serif">Missão</h4>
+                    <p class="text-gray-600">Levar aos clientes serviços de qualidade com competência, transformando os imóveis em ambientes sofisticados e aconchegantes.</p>
+                </div>
+
+                <!-- Valores -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-2xl text-red-500"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3 font-serif">Valores</h4>
+                    <p class="text-gray-600">Trabalho em equipe, qualidade, fidelidade, transparência, honestidade, determinação, respeito e humildade.</p>
+                </div>
+                
+                <!-- Política da Qualidade -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:-translate-y-2 transition-transform duration-300 lg:col-span-1 md:col-span-2">
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-green-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3 font-serif">Política da Qualidade</h4>
+                    <p class="text-gray-600">Promover continuamente a competência e atender rigorosamente aos requisitos dos clientes e demais partes interessadas.</p>
+                </div>
+
+                <!-- Objetivo da Qualidade -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:-translate-y-2 transition-transform duration-300 lg:col-span-2 md:col-span-2">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-star text-2xl text-purple-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3 font-serif">Objetivo da Qualidade</h4>
+                    <p class="text-gray-600">A satisfação total do cliente. Oferecer serviços com altíssima qualidade, preço justo e, primordialmente, com entrega no prazo combinado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformações (Antes e Depois) Section -->
+    <section id="antes-depois" class="py-20 bg-brand-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <div class="h-[2px] w-12 bg-brand-accent"></div>
+                    <h2 class="text-brand-accent font-semibold uppercase tracking-widest text-sm">Magia na Prática</h2>
+                    <div class="h-[2px] w-12 bg-brand-accent"></div>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-4 drop-shadow-md">Transformações Reais</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg">Deslize a barra central para a esquerda e para a direita para ver a incrível diferença do nosso trabalho.</p>
+            </div>
+
+            <!-- Destaque: ANTES E DEPOIS -->
+            <div class="max-w-5xl mx-auto relative overflow-hidden rounded-3xl shadow-2xl group bg-brand-dark h-[400px] md:h-[600px] border-4 border-white/10">
+                <!-- Imagem ANTES (Fundo) -->
+                <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F6.jpeg?alt=media&token=f868b259-4021-464b-8904-2e3ac0bc2962" alt="Fachada Antes" class="absolute inset-0 w-full h-full object-cover">
+                
+                <!-- Imagem DEPOIS (Clipped) -->
+                <img id="img-depois" src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F24.jpeg?alt=media&token=ff426d53-b0e7-4e5d-a7fe-3cc073bfd2bf" alt="Fachada Depois" class="absolute inset-0 w-full h-full object-cover" style="clip-path: inset(0 50% 0 0);">
+                
+                <!-- Slider de Controle -->
+                <input type="range" min="0" max="100" value="50" id="slider-antes-depois" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 touch-pan-y">
+                
+                <!-- Linha do Slider (Visual) -->
+                <div id="linha-slider" class="absolute top-0 bottom-0 w-1 bg-white pointer-events-none z-10 flex items-center justify-center shadow-[0_0_15px_rgba(0,0,0,1)]" style="left: 50%;">
+                    <div class="w-14 h-14 bg-brand-accent rounded-full flex items-center justify-center text-white shadow-xl border-4 border-white animate-pulse">
+                        <i class="fas fa-arrows-alt-h text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Labels -->
+                <div class="absolute top-6 left-6 bg-brand-accent/90 backdrop-blur-sm text-white text-sm font-bold uppercase tracking-wider px-5 py-2 rounded shadow-lg z-10 pointer-events-none">Depois</div>
+                <div class="absolute top-6 right-6 bg-brand-primary/90 backdrop-blur-sm text-white text-sm font-bold uppercase tracking-wider px-5 py-2 rounded shadow-lg z-10 pointer-events-none">Antes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria / Portfólio Section -->
+    <section id="portfolio" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-dark mb-4">Nosso Portfólio</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Confira alguns de nossos projetos recentes e inspire-se para a sua próxima reforma.</p>
+            </div>
+
+            <!-- CSS Grid Bento Box Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px] md:auto-rows-[300px]">
+                
+                <!-- Imagem 2 (Interiores - 36) -->
+                <div class="md:col-span-2 relative overflow-hidden rounded-2xl group shadow-lg img-container bg-gray-200">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F36.jpeg?alt=media&token=dd52e849-c5d6-493a-b3e1-739d008cb8b0" alt="Interior Sofisticado" class="w-full h-full object-cover img-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-brand-accent font-serif font-bold text-xl tracking-wide">Interiores Sofisticados</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 3 (Teto e Gesso - 26) -->
+                <div class="md:col-span-1 relative overflow-hidden rounded-2xl group shadow-lg img-container bg-gray-200">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F26.jpeg?alt=media&token=9f1f044d-0d12-412a-9eb9-125406cdade3" alt="Teto e Gesso" class="w-full h-full object-cover img-hover-zoom">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-white font-medium uppercase tracking-widest text-sm border-b-2 border-brand-accent pb-1">Gesso & Luz</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 4 (Interior Detalhes - 32) -->
+                <div class="md:col-span-1 relative overflow-hidden rounded-2xl group shadow-lg img-container bg-gray-200">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F32.jpeg?alt=media&token=4cd53260-ab23-414d-9264-da357b9e765d" alt="Interior Detalhes" class="w-full h-full object-cover img-hover-zoom">
+                </div>
+
+                <!-- Imagem 5 (Ambiente Interno - 31) - Ocupa 2 colunas -->
+                <div class="md:col-span-2 relative overflow-hidden rounded-2xl group shadow-lg img-container bg-gray-200">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F31.jpeg?alt=media&token=4f7cd939-872f-4153-bf52-258e3c75ef49" alt="Ambiente Interno" class="w-full h-full object-cover img-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-brand-accent font-serif font-bold text-xl tracking-wide">Acabamentos Finos</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 7 (Interior - 42 - Antiga do Sobre Nós) -->
+                <div class="md:col-span-1 relative overflow-hidden rounded-2xl group shadow-lg img-container bg-gray-200">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2F42.jpeg?alt=media&token=c5cbcecc-5f79-4a70-b2dc-f60abb109794" alt="Interior Design" class="w-full h-full object-cover img-hover-zoom">
+                </div>
+            </div>
+            
+            <div class="mt-14 text-center">
+                <a href="https://instagram.com/jsreformasedesign" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-xl hover:scale-105 transition-all">
+                    <i class="fab fa-instagram text-2xl"></i> Acompanhe nosso dia a dia no Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="py-20 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-5">
+                    
+                    <!-- Contact Info (Left) -->
+                    <div class="lg:col-span-2 bg-brand-primary p-10 lg:p-12 text-white flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-3xl font-serif font-bold mb-6">Entre em Contato</h3>
+                            <p class="text-gray-300 mb-10 text-sm leading-relaxed">
+                                Pronto para iniciar a transformação do seu imóvel? Preencha o formulário ao lado e fale diretamente conosco via WhatsApp.
+                            </p>
+
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="fab fa-whatsapp text-brand-accent"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Telefone / WhatsApp</p>
+                                        <p class="font-medium text-lg">(11) 97370-0375</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="far fa-envelope text-brand-accent"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">E-mail</p>
+                                        <a href="mailto:jsreformasdesign@gmail.com" class="font-medium hover:text-brand-accent transition-colors">jsreformasdesign@gmail.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-brand-accent"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Escritório</p>
+                                        <p class="font-medium">Rua Primeiro de Agosto, 85<br>Montanhão / SBC</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-white/10">
+                            <h4 class="text-sm font-semibold mb-4 text-gray-400 uppercase tracking-wider">Siga-nos</h4>
+                            <a href="https://instagram.com/jsreformasedesign" target="_blank" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-white text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form (Right) -->
+                    <div class="lg:col-span-3 p-10 lg:p-12">
+                        <h3 class="text-2xl font-bold text-brand-dark mb-8">Solicite um Orçamento Rápido</h3>
+                        
+                        <form id="contactForm" onsubmit="enviarWhatsApp(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">Seu Nome *</label>
+                                    <input type="text" id="nome" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white" placeholder="Ex: João Silva">
+                                </div>
+                                <div>
+                                    <label for="telefone" class="block text-sm font-medium text-gray-700 mb-2">Seu Telefone *</label>
+                                    <input type="tel" id="telefone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white" placeholder="(11) 90000-0000">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="servico_interesse" class="block text-sm font-medium text-gray-700 mb-2">Serviço de Interesse</label>
+                                <select id="servico_interesse" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white text-gray-600">
+                                    <option value="Reforma Completa">Reforma Completa</option>
+                                    <option value="Pintura">Pintura</option>
+                                    <option value="Gesso / Drywall">Gesso / Drywall</option>
+                                    <option value="Elétrica">Elétrica</option>
+                                    <option value="Revestimento / Porcelanato">Revestimento / Porcelanato</option>
+                                    <option value="Reparos (Hidráulica/Geral)">Reparos (Hidráulica/Geral)</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-2">Mensagem / Detalhes do Projeto *</label>
+                                <textarea id="mensagem" required rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white resize-none" placeholder="Conte-nos um pouco sobre o que você precisa..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-brand-dark transition-colors flex items-center justify-center gap-2 group">
+                                Enviar para o WhatsApp 
+                                <i class="fab fa-whatsapp text-brand-accent group-hover:scale-125 transition-transform"></i>
+                            </button>
+                            <p class="text-xs text-gray-400 text-center mt-4">Ao clicar, você será redirecionado para o nosso WhatsApp com uma mensagem formatada.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img class="h-10 w-auto opacity-50 grayscale" src="https://firebasestorage.googleapis.com/v0/b/conecta-web-digital.firebasestorage.app/o/jsreformasedesign%2FLOGO%20OFICIAL.png?alt=media&token=4f8da0c6-6ee9-4b23-a19e-a24204d3b765" alt="Logo Footer">
+                    <div>
+                        <p class="font-serif font-semibold text-white">JS Reformas e Design</p>
+                        <p class="text-xs mt-1">CNPJ: 23.442.548/0001-97</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-sm">&copy; <span id="year"></span> JS Reformas e Design. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!menu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Logica Slider Antes e Depois
+        const slider = document.getElementById('slider-antes-depois');
+        const imgDepois = document.getElementById('img-depois');
+        const linhaSlider = document.getElementById('linha-slider');
+
+        if(slider && imgDepois && linhaSlider) {
+            slider.addEventListener('input', (e) => {
+                const sliderPos = e.target.value;
+                // Atualiza a posição da imagem clipada (A imagem Depois está à esquerda)
+                imgDepois.style.clipPath = `inset(0 ${100 - sliderPos}% 0 0)`;
+                // Atualiza a posição da linha divisória
+                linhaSlider.style.left = `${sliderPos}%`;
+            });
+        }
+
+        // Form to WhatsApp Logic
+        function enviarWhatsApp(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+
+            // Captura os valores dos campos
+            const nome = document.getElementById('nome').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const servico = document.getElementById('servico_interesse').value;
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            // Formata a mensagem com quebras de linha e negrito para o WhatsApp
+            const textoFormatado = `*NOVO CONTATO VIA SITE*\n\n` +
+                                   `*Nome:* ${nome}\n` +
+                                   `*Telefone:* ${telefone}\n` +
+                                   `*Serviço de Interesse:* ${servico}\n\n` +
+                                   `*Mensagem:*\n${mensagem}\n\n` +
+                                   `_Aguardo retorno para orçamento._`;
+
+            // Codifica o texto para formato de URL
+            const textoCodificado = encodeURIComponent(textoFormatado);
+
+            // Número do WhatsApp da empresa (sem espaços ou caracteres especiais)
+            const numeroWhatsApp = "5511973700375";
+
+            // Monta o link final
+            const urlFinal = `https://wa.me/${numeroWhatsApp}?text=${textoCodificado}`;
+
+            // Abre o WhatsApp em uma nova aba
+            window.open(urlFinal, '_blank');
+        }
+    </script>
+</body>
+</html>
